@@ -1,0 +1,30 @@
+.wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wrapper button {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.jedy button {
+  border-color: #ff1e2d;
+  color: #ff1e2d;
+}
+.jedy button:hover {
+  background: #ff1e2d;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(255, 30, 45, 0.8), 0 0 22px rgba(255, 30, 45, 0.5);
+}
+
+.syth button {
+  border-color: #2f8fff;
+  color: #2f8fff;
+}
+.syth button:hover {
+  background: #2f8fff;
+  color: #fff;
+  box-shadow: 0 0 6px rgba(47, 143, 255, 0.8), 0 0 22px rgba(47, 143, 255, 0.5);
+}

@@ -1,3 +1,13 @@
+.jedy {
+  color: blue;
+  border-color: blue;
+}
+
+.syth {
+  color: red;
+  border-color: red;
+}
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -11,8 +21,8 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -66,31 +76,6 @@ body {
   box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
   margin: 0;
 }
@@ -108,4 +93,119 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+
+
+:root[data-theme="jedy"] {
+  color-scheme: light;
+  --bg: #f3ead7; 
+  --bg-gradient: radial-gradient(
+    circle at top,
+    #fffaf0 0%,
+    #f3ead7 60%,
+    #e2d3b4 100%
+  );
+  --surface: #fffaf0;
+  --text: #4a3b2a;
+  --text-h: #2b2117;
+  --border: #b89b72;
+  --accent: #2f8fff; 
+  --accent-2: #3ddc84; 
+  --accent-contrast: #ffffff;
+  --glow: 0 0 6px rgba(47, 143, 255, 0.6), 0 0 18px rgba(47, 143, 255, 0.35);
+  --shadow: rgba(74, 59, 42, 0.15) 0 8px 20px -6px;
+  --radius: 14px;
+  --heading: "Georgia", "Times New Roman", serif;
+}
+
+:root[data-theme="syth"] {
+  color-scheme: dark;
+  --bg: #0b0b0d;
+  --bg-gradient: radial-gradient(
+    circle at top,
+    #2a0608 0%,
+    #0b0b0d 55%,
+    #000 100%
+  );
+  --surface: #151518;
+  --text: #c9c9cf;
+  --text-h: #ffffff;
+  --border: #3a0d10;
+  --accent: #ff1e2d;
+  --accent-2: #8b0000;
+  --accent-contrast: #ffffff;
+  --glow: 0 0 6px rgba(255, 30, 45, 0.8), 0 0 22px rgba(255, 30, 45, 0.5);
+  --shadow: rgba(255, 0, 20, 0.15) 0 8px 24px -6px;
+  --radius: 2px; 
+  --heading: "Impact", "Arial Black", sans-serif;
+}
+
+body {
+  background: var(--bg-gradient, var(--bg));
+  background-attachment: fixed;
+  color: var(--text);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+
+#root {
+  padding: 1.5rem;
+  gap: 1rem;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  color: var(--text-h);
+  letter-spacing: 1px;
+}
+
+:root[data-theme="syth"] h1,
+:root[data-theme="syth"] h2 {
+  text-transform: uppercase;
+  text-shadow: var(--glow);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--glow);
+}
+
+input[type="text"],
+select {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-h);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 1.2rem;
+  height: 1.2rem;
 }

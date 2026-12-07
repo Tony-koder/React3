@@ -31,6 +31,14 @@ export default function TodoProvider({ children }) {
     );
   };
 
+  const editTodo = (id, value, key) => {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, [key]: value } : todo,
+      ),
+    );
+  };
+
   const visibleTodos = todos.filter((todo) => {
     if (filter === "active") return !todo.completed;
     if (filter === "completed") return todo.completed;

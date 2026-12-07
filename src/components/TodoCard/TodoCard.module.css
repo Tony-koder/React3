@@ -1,0 +1,33 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.wrapper:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.wrapper h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  word-break: break-word;
+}
+
+.wrapper p {
+  font-size: 0.8rem;
+}
+
+.complete {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
